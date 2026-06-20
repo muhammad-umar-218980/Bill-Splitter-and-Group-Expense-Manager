@@ -17,14 +17,14 @@ export default function AuthPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#c7c8ca] text-white flex justify-center items-center font-['Inter'] relative overflow-hidden py-10">
+    <div className="min-h-screen bg-[#c7c8ca] text-white flex justify-center items-center font-['Inter'] relative overflow-hidden py-2">
       
       {/* Background glow for the app theme */}
       <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-violet-600/20 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-indigo-600/20 blur-[120px] rounded-full pointer-events-none" />
 
       {/* Main Container */}
-      <div className={`relative bg-[#151f30] border border-violet-900/40 rounded-[2rem] shadow-2xl overflow-hidden w-full max-w-[900px] min-h-[680px] transition-all duration-700 z-10 mx-4`}>
+      <div className={`relative bg-[#151f30] border border-violet-900/40 rounded-[2rem] shadow-2xl overflow-hidden w-full max-w-[900px] min-h-[580px] transition-all duration-700 z-10 mx-4`}>
         
         {/* Sign Up Container */}
         <div 
@@ -34,35 +34,35 @@ export default function AuthPage() {
               : "opacity-0 z-10 pointer-events-none"
           }`}
         >
-          <div className="bg-[#151f30] flex flex-col items-center justify-center px-10 sm:px-14 h-full text-center">
+          <div className="bg-[#151f30] flex flex-col items-center justify-center px-8 sm:px-10 h-full text-center">
             
-            <div className="flex items-center gap-2.5 mb-6">
-              <img src="/PayMint%20verse%20logo.png" alt="Logo" className="w-7 h-7 drop-shadow-[0_0_10px_rgba(124,58,237,0.4)]" />
-              <span className="font-['Space_Grotesk'] text-xl font-bold text-white">
+            <div className="flex items-center gap-2.5 mb-4 mt-2">
+              <img src="/PayMint%20verse%20logo.png" alt="Logo" className="w-6 h-6 drop-shadow-[0_0_10px_rgba(124,58,237,0.4)]" />
+              <span className="font-['Space_Grotesk'] text-lg font-bold text-white">
                 Pay<span className="text-violet-400">Mint</span> Verse
               </span>
             </div>
 
-            <h1 className="font-['Space_Grotesk'] font-bold text-2xl mb-8 text-white tracking-tight">Create your account</h1>
+            <h1 className="font-['Space_Grotesk'] font-bold text-2xl mb-5 text-white tracking-tight">Create your account</h1>
             
             <form className="w-full max-w-[320px] flex flex-col items-center">
               <input 
                 type="text" 
                 placeholder="Full Name" 
-                className="w-full bg-[#0B1120] border border-white/10 px-5 py-3.5 rounded-xl mb-3 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium text-[14px]" 
+                className="w-full bg-[#0B1120] border border-white/10 px-4 py-3 rounded-xl mb-3 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium text-[14px]" 
                 required
               />
               <input 
                 type="email" 
                 placeholder="Email" 
-                className="w-full bg-[#0B1120] border border-white/10 px-5 py-3.5 rounded-xl mb-3 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium text-[14px]" 
+                className="w-full bg-[#0B1120] border border-white/10 px-4 py-3 rounded-xl mb-3 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium text-[14px]" 
                 required
               />
               <div className="relative w-full mb-3">
                 <input 
                   type={showSignupPassword ? "text" : "password"} 
                   placeholder="Password" 
-                  className="w-full bg-[#0B1120] border border-white/10 px-5 py-3.5 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium text-[14px]" 
+                  className="w-full bg-[#0B1120] border border-white/10 px-4 py-3 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium text-[14px]" 
                   required
                 />
                 <button 
@@ -73,11 +73,11 @@ export default function AuthPage() {
                   {showSignupPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-              <div className="relative w-full mb-6">
+              <div className="relative w-full mb-5">
                 <input 
                   type={showConfirmPassword ? "text" : "password"} 
                   placeholder="Confirm Password" 
-                  className="w-full bg-[#0B1120] border border-white/10 px-5 py-3.5 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium text-[14px]" 
+                  className="w-full bg-[#0B1120] border border-white/10 px-4 py-3 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium text-[14px]" 
                   required
                 />
                 <button 
@@ -91,12 +91,12 @@ export default function AuthPage() {
               
               <button 
                 type="submit" 
-                className="rounded-xl border border-violet-700 bg-violet-700 text-white font-bold text-[13px] w-full py-3.5 uppercase tracking-wide hover:bg-violet-600 transition-all active:scale-[0.98] shadow-[0_4px_15px_rgba(124,58,237,0.3)]"
+                className="rounded-xl border border-violet-700 bg-violet-700 text-white font-bold text-[13px] w-full py-3 uppercase tracking-wide hover:bg-violet-600 transition-all active:scale-[0.98] shadow-[0_4px_15px_rgba(124,58,237,0.3)]"
               >
                 Create Account
               </button>
 
-              <div className="flex items-center w-full my-6 opacity-60">
+              <div className="flex items-center w-full my-4 opacity-60">
                 <div className="flex-1 border-t border-white/10"></div>
                 <span className="px-3 text-xs text-slate-400 font-medium">OR</span>
                 <div className="flex-1 border-t border-white/10"></div>
@@ -104,7 +104,7 @@ export default function AuthPage() {
 
               <button 
                 type="button" 
-                className="flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-[#0B1120] text-white font-semibold text-[14px] w-full py-3.5 hover:bg-white/5 transition-all active:scale-[0.98]"
+                className="flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-[#0B1120] text-white font-semibold text-[14px] w-full py-3 hover:bg-white/5 transition-all active:scale-[0.98]"
               >
                 <GoogleIcon className="w-5 h-5" />
                 Continue with Google
@@ -121,23 +121,23 @@ export default function AuthPage() {
               : "opacity-100"
           }`}
         >
-          <div className="bg-[#151f30] flex flex-col items-center justify-center px-10 sm:px-14 h-full text-center">
+          <div className="bg-[#151f30] flex flex-col items-center justify-center px-8 sm:px-10 h-full text-center">
             
-            <div className="flex items-center gap-2.5 mb-6">
-              <img src="/PayMint%20verse%20logo.png" alt="Logo" className="w-7 h-7 drop-shadow-[0_0_10px_rgba(124,58,237,0.4)]" />
-              <span className="font-['Space_Grotesk'] text-xl font-bold text-white">
+            <div className="flex items-center gap-2.5 mb-4">
+              <img src="/PayMint%20verse%20logo.png" alt="Logo" className="w-6 h-6 drop-shadow-[0_0_10px_rgba(124,58,237,0.4)]" />
+              <span className="font-['Space_Grotesk'] text-lg font-bold text-white">
                 Pay<span className="text-violet-400">Mint</span> Verse
               </span>
             </div>
 
             <h1 className="font-['Space_Grotesk'] font-bold text-2xl text-white tracking-tight mb-2">Login</h1>
-            <p className="text-[13px] text-slate-400 mb-8 font-medium">Split expenses with friends effortlessly</p>
+            <p className="text-[13px] text-slate-400 mb-6 font-medium">Split expenses with friends effortlessly</p>
             
             <form className="w-full max-w-[320px] flex flex-col items-center">
               <input 
                 type="email" 
                 placeholder="Email" 
-                className="w-full bg-[#0B1120] border border-white/10 px-5 py-3.5 rounded-xl mb-3 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium text-[14px]" 
+                className="w-full bg-[#0B1120] border border-white/10 px-4 py-3 rounded-xl mb-3 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium text-[14px]" 
                 required
               />
               
@@ -145,7 +145,7 @@ export default function AuthPage() {
                 <input 
                   type={showLoginPassword ? "text" : "password"} 
                   placeholder="Password" 
-                  className="w-full bg-[#0B1120] border border-white/10 px-5 py-3.5 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium text-[14px]" 
+                  className="w-full bg-[#0B1120] border border-white/10 px-4 py-3 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium text-[14px]" 
                   required
                 />
                 <button 
@@ -157,7 +157,7 @@ export default function AuthPage() {
                 </button>
               </div>
 
-              <div className="w-full text-right mb-6">
+              <div className="w-full text-right mb-5">
                 <a href="#" className="text-[12px] text-slate-400 hover:text-violet-400 transition-colors font-medium">
                   Forgot Password?
                 </a>
@@ -165,12 +165,12 @@ export default function AuthPage() {
               
               <button 
                 type="submit" 
-                className="rounded-xl border border-violet-700 bg-violet-700 text-white font-bold text-[13px] w-full py-3.5 uppercase tracking-wide hover:bg-violet-600 transition-all active:scale-[0.98] shadow-[0_4px_15px_rgba(124,58,237,0.3)]"
+                className="rounded-xl border border-violet-700 bg-violet-700 text-white font-bold text-[13px] w-full py-3 uppercase tracking-wide hover:bg-violet-600 transition-all active:scale-[0.98] shadow-[0_4px_15px_rgba(124,58,237,0.3)]"
               >
                 Login
               </button>
 
-              <div className="flex items-center w-full my-6 opacity-60">
+              <div className="flex items-center w-full my-4 opacity-60">
                 <div className="flex-1 border-t border-white/10"></div>
                 <span className="px-3 text-xs text-slate-400 font-medium">OR</span>
                 <div className="flex-1 border-t border-white/10"></div>
@@ -178,7 +178,7 @@ export default function AuthPage() {
 
               <button 
                 type="button" 
-                className="flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-[#0B1120] text-white font-semibold text-[14px] w-full py-3.5 hover:bg-white/5 transition-all active:scale-[0.98]"
+                className="flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-[#0B1120] text-white font-semibold text-[14px] w-full py-3 hover:bg-white/5 transition-all active:scale-[0.98]"
               >
                 <GoogleIcon className="w-5 h-5" />
                 Continue with Google
@@ -204,19 +204,19 @@ export default function AuthPage() {
             
             {/* Overlay Left (Shown when signing up) */}
             <div 
-              className={`absolute flex flex-col items-center justify-center px-10 sm:px-14 text-center top-0 h-full w-1/2 transform transition-transform duration-700 ease-in-out ${
+              className={`absolute flex flex-col items-center justify-center px-8 sm:px-12 text-center top-0 h-full w-1/2 transform transition-transform duration-700 ease-in-out ${
                 isRightPanelActive ? "translate-x-0" : "-translate-x-[20%]"
               }`}
             >
-              <h1 className="font-['Space_Grotesk'] font-bold text-4xl mb-6 text-white tracking-tight leading-tight">
+              <h1 className="font-['Space_Grotesk'] font-bold text-3xl mb-4 text-white tracking-tight leading-tight">
                 Welcome Back!
               </h1>
-              <p className="text-white/80 text-[15px] mb-10 leading-[1.7] font-medium">
+              <p className="text-white/80 text-[14px] mb-6 leading-[1.6] font-medium">
                 Already have an account? Login to keep connected with your groups.
               </p>
               <button 
                 onClick={() => setIsRightPanelActive(false)} 
-                className="rounded-xl border-2 border-white/80 bg-transparent text-white font-bold text-[13px] px-12 py-3.5 uppercase tracking-[0.1em] hover:bg-white/10 hover:border-white transition-all active:scale-95 w-full max-w-[200px]"
+                className="rounded-xl border-2 border-white/80 bg-transparent text-white font-bold text-[13px] px-10 py-3 uppercase tracking-[0.1em] hover:bg-white/10 hover:border-white transition-all active:scale-95 w-full max-w-[180px]"
               >
                 Login
               </button>
@@ -224,19 +224,19 @@ export default function AuthPage() {
 
             {/* Overlay Right (Shown when signing in) */}
             <div 
-              className={`absolute right-0 flex flex-col items-center justify-center px-10 sm:px-14 text-center top-0 h-full w-1/2 transform transition-transform duration-700 ease-in-out ${
+              className={`absolute right-0 flex flex-col items-center justify-center px-8 sm:px-12 text-center top-0 h-full w-1/2 transform transition-transform duration-700 ease-in-out ${
                 isRightPanelActive ? "translate-x-[20%]" : "translate-x-0"
               }`}
             >
-              <h1 className="font-['Space_Grotesk'] font-bold text-4xl mb-6 text-white tracking-tight leading-tight">
+              <h1 className="font-['Space_Grotesk'] font-bold text-3xl mb-4 text-white tracking-tight leading-tight">
                 Hello, Friend!
               </h1>
-              <p className="text-white/80 text-[15px] mb-10 leading-[1.7] font-medium">
+              <p className="text-white/80 text-[14px] mb-6 leading-[1.6] font-medium">
                 Don't have an account? Sign up to start tracking shared expenses with us.
               </p>
               <button 
                 onClick={() => setIsRightPanelActive(true)} 
-                className="rounded-xl border-2 border-white/80 bg-transparent text-white font-bold text-[13px] px-12 py-3.5 uppercase tracking-[0.1em] hover:bg-white/10 hover:border-white transition-all active:scale-95 w-full max-w-[200px]"
+                className="rounded-xl border-2 border-white/80 bg-transparent text-white font-bold text-[13px] px-10 py-3 uppercase tracking-[0.1em] hover:bg-white/10 hover:border-white transition-all active:scale-95 w-full max-w-[180px]"
               >
                 Sign Up
               </button>
@@ -248,7 +248,7 @@ export default function AuthPage() {
       {/* Return to Home link */}
       <a 
         href="/" 
-        className="absolute top-8 left-8 text-slate-700 hover:text-black transition-colors text-[15px] font-bold flex items-center gap-2 group z-50"
+        className="absolute top-6 left-6 text-slate-700 hover:text-black transition-colors text-[14px] font-bold flex items-center gap-2 group z-50"
       >
         <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
         Back to Home
