@@ -1,66 +1,19 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import RotatingText from "../components/RotatingText/RotatingText";
-
-// Make sure these are in your index.html or index.css:
-// <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-// Add to tailwind.config.js → theme.extend.fontFamily:
-//   spaceGrotesk: ["Space Grotesk", "sans-serif"]
-
-const FEATURES = [
-  {
-    icon: "👥",
-    title: "Group management",
-    desc: "Create groups for trips, flat expenses, or project teams. Add members instantly and manage everyone in one place.",
-  },
-  {
-    icon: "🧮",
-    title: "Auto debt calculation",
-    desc: "Add an expense and the split happens instantly. The system calculates exactly who owes whom down to the rupee.",
-  },
-  {
-    icon: "✅",
-    title: "One-tap settlement",
-    desc: "Mark debts as settled with a single tap. No payment gateway, no bank details — just confirm and it's done.",
-  },
-  {
-    icon: "📊",
-    title: "Clear dashboard",
-    desc: "See your total owed and receivable at a glance. Track activity across all groups without digging through chats.",
-  },
-  {
-    icon: "🔒",
-    title: "Secure by default",
-    desc: "Row-level security means only group members can see group expenses — your data belongs to you.",
-  },
-  {
-    icon: "📱",
-    title: "Mobile first",
-    desc: "Built for the way you actually use it — on your phone, mid-dinner, before the waiter brings the bill.",
-  },
-];
-
-const STEPS = [
-  {
-    num: "1",
-    title: "Create a group",
-    desc: "Name it, add your friends — takes 30 seconds.",
-  },
-  {
-    num: "2",
-    title: "Log expenses",
-    desc: "Add what was paid, by whom, and for how much.",
-  },
-  {
-    num: "3",
-    title: "See the split",
-    desc: "Balances update automatically after every expense.",
-  },
-  {
-    num: "4",
-    title: "Settle up",
-    desc: "Mark debts done. Everyone's balance hits zero.",
-  },
-];
+import {
+  Users,
+  Calculator,
+  CheckCircle,
+  Receipt,
+  Clock,
+  Utensils,
+  Fuel,
+  Building,
+  GraduationCap,
+  Home,
+  Briefcase
+} from "lucide-react";
 
 const MEMBERS = [
   {
@@ -103,22 +56,22 @@ const MEMBERS = [
 
 const EXPENSES = [
   {
-    icon: "🍕",
-    bg: "bg-violet-900/20",
+    icon: Utensils,
+    bg: "bg-violet-900/20 text-violet-400",
     title: "Dinner at Salt",
     by: "Paid by Umar",
     amt: "Rs. 4,800",
   },
   {
-    icon: "⛽",
-    bg: "bg-cyan-900/15",
+    icon: Fuel,
+    bg: "bg-cyan-900/15 text-cyan-400",
     title: "Petrol",
     by: "Paid by Ali",
     amt: "Rs. 2,400",
   },
   {
-    icon: "🏨",
-    bg: "bg-amber-900/15",
+    icon: Building,
+    bg: "bg-amber-900/15 text-amber-400",
     title: "Hotel room",
     by: "Paid by Farhan",
     amt: "Rs. 8,000",
@@ -149,47 +102,14 @@ const SETTLE_MESSAGES = [
   },
 ];
 
-// ─── Navbar ────────────────────────────────────────────────────────────────────
-function Navbar() {
-  return (
-    <nav className="sticky top-0 z-50 flex items-center justify-between px-[6%] h-16 border-b border-violet-900/20 bg-[#0B1120]/85 backdrop-blur-md">
-      <span className="font-['Space_Grotesk'] text-xl font-bold text-white">
-        Pay<span className="text-violet-400">Mint</span> Verse
-      </span>
-
-      <ul className="hidden md:flex gap-7">
-        {["Features", "How it works", "Pricing"].map((link) => (
-          <li key={link}>
-            <a
-              href="#"
-              className="text-sm text-slate-400 hover:text-white transition-colors"
-            >
-              {link}
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      <div className="flex items-center gap-2.5">
-        <button className="px-[18px] py-2 text-sm text-white border border-violet-900/40 rounded-lg hover:border-violet-400 transition-colors">
-          Log in
-        </button>
-        <button className="px-[18px] py-2 text-sm font-semibold text-white bg-violet-700 rounded-lg hover:bg-violet-600 transition-colors">
-          Get started
-        </button>
-      </div>
-    </nav>
-  );
-}
-
 // ─── Live Debt Card ─────────────────────────────────────────────────────────────
 function DebtCard() {
-  const progressRef = useRef(null);
-  const textRef = useRef(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
   const idxRef = useRef(0);
 
   useEffect(() => {
-    let timer;
+    let timer: ReturnType<typeof setTimeout>;
 
     const reset = () => {
       MEMBERS.forEach((m) => {
@@ -248,8 +168,7 @@ function DebtCard() {
       <div className="absolute bottom-0 -left-14 w-52 h-52 rounded-full bg-indigo-600/12 blur-[60px] pointer-events-none" />
 
       {/* Debt summary card */}
-      <div className="relative bg-[#151f30] border border-violet-900/20 rounded-2xl p-5">
-        {/* Card header */}
+      <div className="relative bg-[#151f30] border border-violet-900/20 rounded-2xl p-5 shadow-2xl">
         <div className="flex items-center justify-between mb-4">
           <h4 className="font-['Space_Grotesk'] text-[15px] font-semibold text-white">
             Lahore Trip 🚌
@@ -259,7 +178,6 @@ function DebtCard() {
           </span>
         </div>
 
-        {/* Member rows */}
         {MEMBERS.map((m) => (
           <div
             key={m.id}
@@ -285,7 +203,6 @@ function DebtCard() {
           </div>
         ))}
 
-        {/* Settle button */}
         <div className="mt-3.5 relative overflow-hidden rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
           <div
             ref={progressRef}
@@ -301,62 +218,102 @@ function DebtCard() {
         </div>
       </div>
 
-      {/* Expense feed */}
-      <div className="bg-[#151f30] border border-violet-900/20 rounded-2xl px-5 py-4">
+      <div className="bg-[#151f30] border border-violet-900/20 rounded-2xl px-5 py-4 shadow-2xl z-10">
         <h5 className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest mb-3">
           Recent expenses
         </h5>
-        {EXPENSES.map((e, i) => (
-          <div
-            key={i}
-            className="flex items-center justify-between py-2 border-b border-white/5 last:border-b-0"
-          >
-            <div className="flex items-center gap-2.5">
-              <div
-                className={`w-8 h-8 rounded-lg flex items-center justify-center text-base ${e.bg}`}
-              >
-                {e.icon}
+        {EXPENSES.map((e, i) => {
+          const Icon = e.icon;
+          return (
+            <div
+              key={i}
+              className="flex items-center justify-between py-2 border-b border-white/5 last:border-b-0"
+            >
+              <div className="flex items-center gap-2.5">
+                <div
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${e.bg}`}
+                >
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-white">{e.title}</p>
+                  <p className="text-[11px] text-slate-400">{e.by}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-sm font-medium text-white">{e.title}</p>
-                <p className="text-[11px] text-slate-400">{e.by}</p>
-              </div>
+              <span className="font-['Space_Grotesk'] text-sm font-bold text-white">
+                {e.amt}
+              </span>
             </div>
-            <span className="font-['Space_Grotesk'] text-sm font-bold text-white">
-              {e.amt}
-            </span>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
 }
 
-// ─── Main HomePage ──────────────────────────────────────────────────────────────
 export default function HomePage() {
+  // Simple scroll effect for navbar
+  useEffect(() => {
+    const handleScroll = () => {
+      const nav = document.getElementById("main-nav");
+      if (nav) {
+        if (window.scrollY > 20) {
+          nav.classList.add("bg-[#0B1120]/90", "backdrop-blur-md", "shadow-sm", "border-white/10");
+          nav.classList.remove("bg-transparent", "border-transparent");
+        } else {
+          nav.classList.remove("bg-[#0B1120]/90", "backdrop-blur-md", "shadow-sm", "border-white/10");
+          nav.classList.add("bg-transparent", "border-transparent");
+        }
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-[#0B1120] text-white overflow-x-hidden font-['Inter']">
-      <Navbar />
+    <div className="min-h-screen bg-[#0B1120] text-white overflow-x-hidden font-['Inter'] selection:bg-violet-500/30">
+      
+      {/* ── 1. NAVBAR ── */}
+      <nav 
+        id="main-nav" 
+        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-[6%] h-[75px] bg-transparent border-b border-transparent transition-all duration-300"
+      >
+        <span className="font-['Space_Grotesk'] text-[22px] font-bold text-white">
+          Pay<span className="text-violet-400">Mint</span> Verse
+        </span>
 
-      {/* ── HERO ── */}
-      <section className="min-h-[calc(100vh-64px)] grid grid-cols-1 lg:grid-cols-2 items-center gap-12 px-[6%] py-20">
-        {/* Left copy */}
-        <div>
-          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-violet-400 bg-violet-900/15 border border-violet-700/30 px-3.5 py-1.5 rounded-full mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
-            No more awkward "bhai paisa de"
-          </div>
+        <ul className="hidden lg:flex gap-8">
+          {["Features", "How It Works", "About"].map((link) => (
+            <li key={link}>
+              <a
+                href="#"
+                className="text-[15px] font-medium text-slate-300 hover:text-white transition-colors"
+              >
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-          {/* <h1 className="font-['Space_Grotesk'] text-[clamp(36px,4.5vw,56px)] font-bold leading-[1.1] tracking-tight mb-5">
-            Split bills.<br />
-            <em className="not-italic text-violet-400">Not friendships.</em>
-          </h1> */}
-          <h1 className="font-['Space_Grotesk'] text-[clamp(36px,4.5vw,56px)] font-bold leading-[1.1] tracking-tight mb-5">
+        <div className="flex items-center gap-4">
+          <Link to="/auth" className="text-[15px] font-medium text-slate-300 hover:text-white transition-colors hidden sm:block px-2">
+            Login
+          </Link>
+          <Link to="/auth" className="px-5 py-2.5 text-[15px] font-semibold text-white bg-violet-700 rounded-xl hover:bg-violet-600 transition-colors shadow-[0_0_15px_rgba(124,58,237,0.2)]">
+            Get Started
+          </Link>
+        </div>
+      </nav>
+
+      {/* ── 2. HERO SECTION ── */}
+      <section className="pt-24 pb-20 px-[6%] grid grid-cols-1 lg:grid-cols-2 items-center gap-16 min-h-[90vh]">
+        <div className="max-w-[600px] relative z-10">
+          <h1 className="font-['Space_Grotesk'] text-[clamp(44px,5.5vw,72px)] font-bold leading-[1.1] tracking-tight mb-6">
             Split{" "}
             <RotatingText
               texts={["bills.", "trips.", "dinners.", "rent.", "chai."]}
-              mainClassName="inline-flex px-3 py-1 bg-violet-700/30 text-violet-300 overflow-hidden rounded-xl"
-              splitLevelClassName="overflow-hidden pb-0.5"
+              mainClassName="inline-flex px-4 py-1 bg-violet-700/30 text-violet-300 overflow-hidden rounded-2xl"
+              splitLevelClassName="overflow-hidden pb-1"
               staggerFrom="last"
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
@@ -366,153 +323,429 @@ export default function HomePage() {
               rotationInterval={3000}
             />
             <br />
-            <em className="not-italic text-violet-400">Not friendships.</em>
+            <span className="text-violet-400">Not friendships.</span>
           </h1>
-
-          <p className="text-[17px] text-slate-400 leading-[1.7] max-w-[480px] mb-9">
-            PayMint Verse tracks group expenses, calculates who owes whom, and
-            settles debts — so your Karachi trip stays drama-free.
+          
+          <p className="text-[18px] text-slate-400 leading-[1.7] mb-10 max-w-[480px]">
+            PayMint Verse tracks group expenses, calculates who owes whom, and settles debts — so your trips stay drama-free.
           </p>
-
-          <div className="flex flex-wrap gap-3 mb-10">
-            <button className="px-7 py-3.5 text-[15px] font-semibold bg-violet-700 text-white rounded-xl hover:bg-violet-600 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(124,58,237,0.35)] transition-all duration-200">
-              Start for free →
+          
+          <div className="flex flex-wrap gap-4">
+            <button className="px-8 py-4 text-[16px] font-semibold bg-violet-700 text-white rounded-xl hover:bg-violet-600 hover:-translate-y-px transition-all duration-200 shadow-[0_8px_24px_rgba(124,58,237,0.3)]">
+              Create Group
             </button>
-            <button className="px-7 py-3.5 text-[15px] text-white border border-violet-900/40 rounded-xl hover:border-violet-400 transition-colors">
-              See how it works
+            <button className="px-8 py-4 text-[16px] font-medium text-white border border-violet-900/40 rounded-xl hover:border-violet-400 bg-white/5 transition-colors">
+              View Demo
             </button>
-          </div>
-
-          {/* Trust bar */}
-          <div className="flex items-center gap-4">
-            <div className="flex">
-              {[
-                { initial: "U", bg: "bg-violet-700" },
-                { initial: "A", bg: "bg-cyan-700" },
-                { initial: "H", bg: "bg-emerald-700" },
-                { initial: "F", bg: "bg-amber-600" },
-              ].map((a, i) => (
-                <div
-                  key={i}
-                  className={`w-8 h-8 rounded-full border-2 border-[#0B1120] flex items-center justify-center text-[13px] font-bold font-['Space_Grotesk'] text-white ${a.bg} ${i !== 0 ? "-ml-2" : ""}`}
-                >
-                  {a.initial}
-                </div>
-              ))}
-            </div>
-            <p className="text-[13px] text-slate-400">
-              Join{" "}
-              <span className="text-white font-medium">hundreds of groups</span>{" "}
-              already splitting smarter
-            </p>
           </div>
         </div>
 
-        {/* Right — live card (hidden on mobile) */}
-        <div className="hidden lg:flex items-center justify-center">
+        {/* Right — live card */}
+        <div className="hidden lg:flex items-center justify-center relative z-10">
           <DebtCard />
         </div>
       </section>
 
-      {/* ── FEATURES ── */}
-      <section className="px-[6%] py-24">
-        <p className="text-[12px] font-semibold uppercase tracking-[.1em] text-violet-400 mb-3">
-          Why PayMint Verse
-        </p>
-        <h2 className="font-['Space_Grotesk'] text-[clamp(28px,3.5vw,40px)] font-bold tracking-tight mb-4">
-          Everything your group needs
-        </h2>
-        <p className="text-base text-slate-400 leading-[1.7] max-w-[520px] mb-14">
-          No spreadsheets, no confusion, no awkward reminders. One place for
-          every shared rupee.
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {FEATURES.map((f) => (
-            <div
-              key={f.title}
-              className="bg-[#151f30] border border-violet-900/20 rounded-2xl p-7 hover:border-violet-500/40 hover:-translate-y-0.5 transition-all duration-200"
-            >
-              <div className="w-11 h-11 rounded-xl bg-violet-900/20 border border-violet-700/30 flex items-center justify-center text-xl mb-4">
-                {f.icon}
-              </div>
-              <h3 className="font-['Space_Grotesk'] text-base font-semibold mb-2">
-                {f.title}
-              </h3>
-              <p className="text-sm text-slate-400 leading-[1.65]">{f.desc}</p>
+      {/* ── 3. PROBLEM SECTION ── */}
+      <section className="px-[6%] py-28 bg-[#151f30]/40 border-y border-white/5">
+        <div className="text-center max-w-[700px] mx-auto mb-16">
+          <h2 className="font-['Space_Grotesk'] text-[clamp(32px,4vw,48px)] font-bold tracking-tight text-white mb-6">
+            Group expenses get messy fast.
+          </h2>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1200px] mx-auto">
+          {/* Card 1 */}
+          <div className="bg-[#151f30] border border-violet-900/20 rounded-3xl p-10 flex flex-col items-center text-center hover:border-violet-700/30 transition-colors">
+            <div className="w-16 h-16 rounded-2xl bg-violet-900/30 border border-violet-700/40 flex items-center justify-center text-violet-400 mb-8">
+              <Receipt className="w-8 h-8" />
             </div>
-          ))}
+            <h3 className="font-['Space_Grotesk'] text-xl font-bold text-white mb-4">Who paid for dinner?</h3>
+            <p className="text-slate-400 text-[15px] leading-[1.7]">Nobody remembers after a few days.</p>
+          </div>
+          
+          {/* Card 2 */}
+          <div className="bg-[#151f30] border border-violet-900/20 rounded-3xl p-10 flex flex-col items-center text-center hover:border-violet-700/30 transition-colors">
+            <div className="w-16 h-16 rounded-2xl bg-violet-900/30 border border-violet-700/40 flex items-center justify-center text-violet-400 mb-8">
+              <Calculator className="w-8 h-8" />
+            </div>
+            <h3 className="font-['Space_Grotesk'] text-xl font-bold text-white mb-4">Who owes whom?</h3>
+            <p className="text-slate-400 text-[15px] leading-[1.7]">Manual calculations lead to mistakes.</p>
+          </div>
+          
+          {/* Card 3 */}
+          <div className="bg-[#151f30] border border-violet-900/20 rounded-3xl p-10 flex flex-col items-center text-center hover:border-violet-700/30 transition-colors">
+            <div className="w-16 h-16 rounded-2xl bg-violet-900/30 border border-violet-700/40 flex items-center justify-center text-violet-400 mb-8">
+              <Clock className="w-8 h-8" />
+            </div>
+            <h3 className="font-['Space_Grotesk'] text-xl font-bold text-white mb-4">Where's the money?</h3>
+            <p className="text-slate-400 text-[15px] leading-[1.7]">Settlements get forgotten and delayed.</p>
+          </div>
         </div>
       </section>
 
-      {/* ── HOW IT WORKS ── */}
-      <section className="px-[6%] py-20 border-y border-violet-900/20 bg-violet-900/[0.04]">
-        <p className="text-[12px] font-semibold uppercase tracking-[.1em] text-violet-400 mb-3">
-          How it works
-        </p>
-        <h2 className="font-['Space_Grotesk'] text-[clamp(28px,3.5vw,40px)] font-bold tracking-tight mb-14">
-          From bill to settled in 4 steps
+      {/* ── 4. HOW IT WORKS ── */}
+      <section className="px-[6%] py-32 relative">
+        <h2 className="font-['Space_Grotesk'] text-[clamp(32px,4vw,48px)] font-bold tracking-tight text-white mb-20 text-center">
+          How It Works
         </h2>
+        
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 relative max-w-[1200px] mx-auto">
+          {/* Connecting Line */}
+          <div className="hidden md:block absolute top-[28px] left-[15%] right-[15%] h-px bg-violet-900/50" />
+          
+          {/* Step 1 */}
+          <div className="relative text-center group">
+            <div className="w-14 h-14 rounded-full bg-[#0B1120] border-2 border-violet-600/50 text-violet-400 text-lg font-bold flex items-center justify-center mx-auto mb-6 relative z-10 font-['Space_Grotesk'] group-hover:bg-violet-900/20 transition-colors">1</div>
+            <h3 className="font-['Space_Grotesk'] text-xl font-bold text-white mb-6">Create Group</h3>
+            <div className="bg-[#151f30] border border-violet-900/20 rounded-2xl p-5 inline-block text-left w-full max-w-[200px] mx-auto text-sm shadow-lg">
+              <div className="flex items-center gap-3 mb-3 text-slate-300 font-medium"><div className="w-2 h-2 rounded-full bg-violet-500" /> Hostel Room</div>
+              <div className="flex items-center gap-3 mb-3 text-slate-300 font-medium"><div className="w-2 h-2 rounded-full bg-cyan-500" /> Karachi Trip</div>
+              <div className="flex items-center gap-3 text-slate-300 font-medium"><div className="w-2 h-2 rounded-full bg-emerald-500" /> Friends Circle</div>
+            </div>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-          {/* Connector line — desktop only */}
-          <div className="hidden lg:block absolute top-[22px] left-[12%] right-[12%] h-px bg-violet-900/30" />
+          {/* Step 2 */}
+          <div className="relative text-center group">
+            <div className="w-14 h-14 rounded-full bg-[#0B1120] border-2 border-violet-600/50 text-violet-400 text-lg font-bold flex items-center justify-center mx-auto mb-6 relative z-10 font-['Space_Grotesk'] group-hover:bg-violet-900/20 transition-colors">2</div>
+            <h3 className="font-['Space_Grotesk'] text-xl font-bold text-white mb-6">Add Expenses</h3>
+            <div className="bg-[#151f30] border border-violet-900/20 rounded-2xl p-5 inline-block text-left w-full max-w-[200px] mx-auto text-sm shadow-lg">
+              <div className="flex items-center gap-3 mb-3 text-slate-300 font-medium"><Utensils className="w-4 h-4 text-orange-400" /> Dinner</div>
+              <div className="flex items-center gap-3 mb-3 text-slate-300 font-medium"><Fuel className="w-4 h-4 text-cyan-400" /> Fuel</div>
+              <div className="flex items-center gap-3 text-slate-300 font-medium"><Building className="w-4 h-4 text-violet-400" /> Hotel</div>
+            </div>
+          </div>
 
-          {STEPS.map((s) => (
-            <div key={s.num} className="text-center">
-              <div className="w-11 h-11 rounded-full bg-[#151f30] border border-violet-600/40 text-violet-400 font-['Space_Grotesk'] text-base font-bold flex items-center justify-center mx-auto mb-5 relative z-10">
-                {s.num}
+          {/* Step 3 */}
+          <div className="relative text-center group">
+            <div className="w-14 h-14 rounded-full bg-[#0B1120] border-2 border-violet-600/50 text-violet-400 text-lg font-bold flex items-center justify-center mx-auto mb-6 relative z-10 font-['Space_Grotesk'] group-hover:bg-violet-900/20 transition-colors">3</div>
+            <h3 className="font-['Space_Grotesk'] text-xl font-bold text-white mb-6">Split Automatically</h3>
+            <div className="bg-[#151f30] border border-violet-900/20 rounded-2xl p-5 inline-flex items-center justify-center w-full max-w-[200px] mx-auto h-[132px] text-center shadow-lg">
+              <p className="text-[15px] font-medium text-slate-300 leading-[1.6]">Equal split<br/>calculations</p>
+            </div>
+          </div>
+
+          {/* Step 4 */}
+          <div className="relative text-center group">
+            <div className="w-14 h-14 rounded-full bg-[#0B1120] border-2 border-violet-600/50 text-violet-400 text-lg font-bold flex items-center justify-center mx-auto mb-6 relative z-10 font-['Space_Grotesk'] group-hover:bg-violet-900/20 transition-colors">4</div>
+            <h3 className="font-['Space_Grotesk'] text-xl font-bold text-white mb-6">Settle Balances</h3>
+            <div className="bg-[#151f30] border border-violet-900/20 rounded-2xl p-5 inline-flex items-center justify-center w-full max-w-[200px] mx-auto h-[132px] text-center shadow-lg">
+              <p className="text-[15px] font-medium text-slate-300 leading-[1.6]">Know exactly<br/>who owes whom</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 5. FEATURE SHOWCASE ── */}
+      <section className="py-24 bg-[#151f30]/20 border-y border-white/5 overflow-hidden">
+        <div className="max-w-[1200px] mx-auto px-[6%] space-y-32">
+          
+          {/* Feature 1 */}
+          <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+            <div className="flex-1 w-full relative max-w-[500px]">
+              <div className="absolute inset-0 bg-violet-600/20 blur-[80px] rounded-full" />
+              <div className="bg-[#0B1120] border border-violet-900/40 rounded-3xl p-6 md:p-8 relative shadow-2xl">
+                <div className="flex items-center gap-4 border-b border-white/5 pb-5 mb-5">
+                  <div className="w-12 h-12 bg-violet-900/40 rounded-xl flex items-center justify-center shrink-0">
+                    <Utensils className="w-5 h-5 text-violet-400" />
+                  </div>
+                  <div>
+                    <p className="text-white font-bold text-lg font-['Space_Grotesk']">Dinner at Salt</p>
+                    <p className="text-slate-400 text-xs">Paid by Umar</p>
+                  </div>
+                  <div className="ml-auto text-right">
+                    <p className="text-white font-bold font-['Space_Grotesk']">PKR 4,800</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 bg-cyan-900/40 rounded-xl flex items-center justify-center shrink-0">
+                    <Fuel className="w-5 h-5 text-cyan-400" />
+                  </div>
+                  <div>
+                    <p className="text-white font-bold text-lg font-['Space_Grotesk']">Petrol</p>
+                    <p className="text-slate-400 text-xs">Paid by Ali</p>
+                  </div>
+                  <div className="ml-auto text-right">
+                    <p className="text-white font-bold font-['Space_Grotesk']">PKR 2,400</p>
+                  </div>
+                </div>
               </div>
-              <h3 className="font-['Space_Grotesk'] text-[15px] font-semibold mb-2">
-                {s.title}
-              </h3>
-              <p className="text-[13px] text-slate-400 leading-[1.6]">
-                {s.desc}
+            </div>
+            <div className="flex-1">
+              <h3 className="font-['Space_Grotesk'] text-[32px] md:text-[40px] font-bold text-white mb-6">Track Every Expense</h3>
+              <p className="text-slate-400 text-[17px] leading-[1.8]">
+                Log shared expenses the moment they happen. Add the payer, the total amount, and attach it to a specific group. No more scrolling through weeks of group chats to find out who paid for what.
               </p>
             </div>
-          ))}
+          </div>
+
+          {/* Feature 2 */}
+          <div className="flex flex-col lg:flex-row-reverse items-center gap-16 lg:gap-24">
+            <div className="flex-1 w-full relative max-w-[500px]">
+              <div className="absolute inset-0 bg-red-600/10 blur-[80px] rounded-full" />
+              <div className="bg-[#0B1120] border border-violet-900/40 rounded-3xl p-6 md:p-8 relative shadow-2xl space-y-4">
+                <div className="flex justify-between items-center bg-[#151f30] rounded-2xl p-5 border border-white/5">
+                  <p className="text-slate-300 font-medium text-[15px]">Ali owes Umar</p>
+                  <p className="text-red-400 font-bold font-['Space_Grotesk'] text-lg">PKR 1,200</p>
+                </div>
+                <div className="flex justify-between items-center bg-[#151f30] rounded-2xl p-5 border border-white/5">
+                  <p className="text-slate-300 font-medium text-[15px]">Ahmed owes Umar</p>
+                  <p className="text-red-400 font-bold font-['Space_Grotesk'] text-lg">PKR 1,200</p>
+                </div>
+                <div className="flex justify-between items-center bg-[#151f30] rounded-2xl p-5 border border-white/5">
+                  <p className="text-slate-300 font-medium text-[15px]">Farhan owes Umar</p>
+                  <p className="text-red-400 font-bold font-['Space_Grotesk'] text-lg">PKR 1,200</p>
+                </div>
+              </div>
+            </div>
+            <div className="flex-1">
+              <h3 className="font-['Space_Grotesk'] text-[32px] md:text-[40px] font-bold text-white mb-6">Automatic Balance Calculation</h3>
+              <p className="text-slate-400 text-[17px] leading-[1.8]">
+                Our algorithm automatically calculates the most efficient way to settle debts. Every time an expense is added, individual balances are updated instantly.
+              </p>
+            </div>
+          </div>
+
+          {/* Feature 3 */}
+          <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+            <div className="flex-1 w-full relative max-w-[500px]">
+              <div className="absolute inset-0 bg-emerald-600/15 blur-[80px] rounded-full" />
+              <div className="bg-[#0B1120] border border-emerald-900/30 rounded-3xl p-8 relative shadow-2xl text-center">
+                <div className="w-20 h-20 rounded-full bg-emerald-900/30 border border-emerald-500/30 flex items-center justify-center mx-auto mb-6">
+                  <CheckCircle className="w-10 h-10 text-emerald-400" />
+                </div>
+                <h4 className="font-['Space_Grotesk'] text-white font-bold text-2xl mb-2">Ali Settled Up</h4>
+                <p className="text-slate-400 text-[15px] mb-8">Paid PKR 1,200 to Umar</p>
+                <button className="w-full py-4 bg-emerald-500/10 text-emerald-400 font-bold rounded-2xl border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors">
+                  Mark as Received
+                </button>
+              </div>
+            </div>
+            <div className="flex-1">
+              <h3 className="font-['Space_Grotesk'] text-[32px] md:text-[40px] font-bold text-white mb-6">Settlement Tracking</h3>
+              <p className="text-slate-400 text-[17px] leading-[1.8]">
+                Record payments when someone pays you back. Keep everyone on the same page with a clear history of who settled up and when.
+              </p>
+            </div>
+          </div>
+          
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section className="px-[6%] py-24 text-center">
-        <div className="max-w-[620px] mx-auto bg-gradient-to-br from-violet-900/20 to-indigo-900/10 border border-violet-700/25 rounded-3xl px-10 py-16">
-          <h2 className="font-['Space_Grotesk'] text-[clamp(28px,3vw,38px)] font-bold tracking-tight mb-4">
-            Your next group trip starts here
+      {/* ── 6. INTERACTIVE DEMO PREVIEW ── */}
+      <section className="px-[6%] py-32 relative overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-violet-600/10 blur-[120px] rounded-full pointer-events-none" />
+        
+        <div className="max-w-[1000px] mx-auto">
+          <h2 className="font-['Space_Grotesk'] text-[clamp(32px,4vw,48px)] font-bold tracking-tight text-white mb-16 text-center">
+            Interactive Demo Preview
           </h2>
-          <p className="text-base text-slate-400 leading-[1.7] mb-9">
-            Stop keeping mental tallies. PayMint Verse handles the math so you
-            can focus on actually having fun.
+
+          <div className="bg-[#0B1120] border border-violet-900/40 rounded-[2rem] p-8 md:p-14 shadow-2xl relative z-10 flex flex-col md:flex-row gap-12 lg:gap-20">
+            {/* Left Side: Expense Info */}
+            <div className="flex-1 space-y-8">
+              <div>
+                <p className="text-[11px] text-violet-400 uppercase tracking-widest font-bold mb-2">Group</p>
+                <h3 className="text-3xl font-['Space_Grotesk'] font-bold text-white">Karachi Trip</h3>
+              </div>
+              
+              <div className="bg-[#151f30] rounded-3xl p-7 border border-white/5">
+                <p className="text-xs text-slate-500 uppercase tracking-widest font-bold mb-6">Expense Details</p>
+                <div className="flex items-center gap-5 mb-6">
+                  <div className="w-14 h-14 bg-orange-900/20 border border-orange-700/30 rounded-2xl flex items-center justify-center shrink-0">
+                    <Utensils className="w-6 h-6 text-orange-400" />
+                  </div>
+                  <div>
+                    <p className="font-['Space_Grotesk'] text-white font-bold text-xl mb-1">Pizza</p>
+                    <p className="text-slate-400 text-[13px]">Paid by <span className="text-white font-medium">Umar</span></p>
+                  </div>
+                  <div className="ml-auto text-right">
+                    <p className="font-['Space_Grotesk'] text-white font-bold text-2xl">PKR 4000</p>
+                  </div>
+                </div>
+                <div className="pt-5 border-t border-white/5 flex justify-between items-center text-[15px]">
+                  <span className="text-slate-400">Split among 4 members</span>
+                  <span className="text-white font-medium bg-white/5 px-3 py-1.5 rounded-lg">Each owes PKR 1000</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Divider */}
+            <div className="w-px bg-white/10 hidden md:block" />
+
+            {/* Right Side: Balances */}
+            <div className="flex-1 flex flex-col justify-center">
+              <p className="text-xs text-slate-500 uppercase tracking-widest font-bold mb-6">Live Balances</p>
+              <div className="space-y-4">
+                <div className="bg-red-500/10 border border-red-500/20 rounded-2xl p-5 flex justify-between items-center">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-full bg-red-900/40 flex items-center justify-center text-red-400 font-bold font-['Space_Grotesk']">A</div>
+                    <span className="text-slate-300 font-medium">Ali &rarr; Umar</span>
+                  </div>
+                  <span className="text-red-400 font-bold font-['Space_Grotesk'] text-lg">1000</span>
+                </div>
+                <div className="bg-red-500/10 border border-red-500/20 rounded-2xl p-5 flex justify-between items-center">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-full bg-red-900/40 flex items-center justify-center text-red-400 font-bold font-['Space_Grotesk']">Ah</div>
+                    <span className="text-slate-300 font-medium">Ahmed &rarr; Umar</span>
+                  </div>
+                  <span className="text-red-400 font-bold font-['Space_Grotesk'] text-lg">1000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 7. USE CASES ── */}
+      <section className="px-[6%] py-32 bg-[#151f30]/40 border-y border-white/5">
+        <h2 className="font-['Space_Grotesk'] text-[clamp(32px,4vw,48px)] font-bold tracking-tight text-white mb-20 text-center">
+          Built for every shared expense.
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-[1200px] mx-auto">
+          {/* Students */}
+          <div className="bg-[#151f30] border border-violet-900/20 rounded-3xl p-8 hover:border-violet-500/30 transition-colors">
+            <div className="w-12 h-12 bg-violet-900/30 rounded-xl flex items-center justify-center mb-6">
+              <GraduationCap className="w-6 h-6 text-violet-400" />
+            </div>
+            <h3 className="font-['Space_Grotesk'] text-xl font-bold text-white mb-6">Students</h3>
+            <ul className="space-y-4 text-slate-400 text-[15px]">
+              <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-violet-400 rounded-full shrink-0" /> Hostel expenses</li>
+              <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-violet-400 rounded-full shrink-0" /> University trips</li>
+              <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-violet-400 rounded-full shrink-0" /> Group projects</li>
+            </ul>
+          </div>
+          {/* Friends */}
+          <div className="bg-[#151f30] border border-violet-900/20 rounded-3xl p-8 hover:border-violet-500/30 transition-colors">
+            <div className="w-12 h-12 bg-violet-900/30 rounded-xl flex items-center justify-center mb-6">
+              <Users className="w-6 h-6 text-violet-400" />
+            </div>
+            <h3 className="font-['Space_Grotesk'] text-xl font-bold text-white mb-6">Friends</h3>
+            <ul className="space-y-4 text-slate-400 text-[15px]">
+              <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-violet-400 rounded-full shrink-0" /> Road trips</li>
+              <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-violet-400 rounded-full shrink-0" /> Dinners</li>
+              <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-violet-400 rounded-full shrink-0" /> Events</li>
+            </ul>
+          </div>
+          {/* Families */}
+          <div className="bg-[#151f30] border border-violet-900/20 rounded-3xl p-8 hover:border-violet-500/30 transition-colors">
+            <div className="w-12 h-12 bg-violet-900/30 rounded-xl flex items-center justify-center mb-6">
+              <Home className="w-6 h-6 text-violet-400" />
+            </div>
+            <h3 className="font-['Space_Grotesk'] text-xl font-bold text-white mb-6">Families</h3>
+            <ul className="space-y-4 text-slate-400 text-[15px]">
+              <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-violet-400 rounded-full shrink-0" /> Utilities</li>
+              <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-violet-400 rounded-full shrink-0" /> Household expenses</li>
+              <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-violet-400 rounded-full shrink-0" /> Shared purchases</li>
+            </ul>
+          </div>
+          {/* Teams */}
+          <div className="bg-[#151f30] border border-violet-900/20 rounded-3xl p-8 hover:border-violet-500/30 transition-colors">
+            <div className="w-12 h-12 bg-violet-900/30 rounded-xl flex items-center justify-center mb-6">
+              <Briefcase className="w-6 h-6 text-violet-400" />
+            </div>
+            <h3 className="font-['Space_Grotesk'] text-xl font-bold text-white mb-6">Teams</h3>
+            <ul className="space-y-4 text-slate-400 text-[15px]">
+              <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-violet-400 rounded-full shrink-0" /> Subscriptions</li>
+              <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-violet-400 rounded-full shrink-0" /> Office outings</li>
+              <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-violet-400 rounded-full shrink-0" /> Shared budgets</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 8. WHY PAYMINT VERSE (Philosophy) ── */}
+      <section className="px-[6%] py-32 text-center max-w-[800px] mx-auto">
+        <h2 className="font-['Space_Grotesk'] text-[clamp(32px,4vw,48px)] font-bold tracking-tight text-white mb-8">
+          Designed to keep friendships intact.
+        </h2>
+        <p className="text-[18px] md:text-[20px] text-slate-400 leading-[1.8]">
+          Money shouldn't create confusion between people.<br className="hidden md:block"/>
+          PayMint Verse helps groups stay transparent,<br className="hidden md:block"/>
+          organized, and fair.
+        </p>
+      </section>
+
+      {/* ── DEVELOPMENT JOURNEY ── */}
+      <section className="px-[6%] py-24 border-t border-white/5 bg-[#0B1120]">
+        <div className="max-w-[900px] mx-auto bg-gradient-to-br from-[#151f30] to-[#0B1120] border border-violet-900/40 rounded-[2.5rem] p-10 md:p-16 relative overflow-hidden shadow-2xl">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-violet-600/10 blur-[100px] rounded-full pointer-events-none" />
+          <p className="text-[12px] font-bold uppercase tracking-widest text-violet-400 mb-4">
+            Development Journey
           </p>
-          <div className="flex flex-wrap gap-3 justify-center">
-            <button className="px-7 py-3.5 text-[15px] font-semibold bg-violet-700 text-white rounded-xl hover:bg-violet-600 hover:-translate-y-px transition-all duration-200">
-              Create your first group →
+          <h2 className="font-['Space_Grotesk'] text-3xl md:text-4xl font-bold text-white mb-8">
+            Why I Built PayMint Verse
+          </h2>
+          <p className="text-slate-300 leading-[1.9] text-[16px] md:text-[18px] max-w-[700px]">
+            As a CS student, I noticed that splitting expenses during trips and university activities was always confusing. PayMint Verse started as a project to solve that problem while helping me learn system design and full-stack development.
+          </p>
+        </div>
+      </section>
+
+      {/* ── 9. CALL TO ACTION ── */}
+      <section className="px-[6%] py-32 bg-[#080c14] border-t border-white/5 text-center relative overflow-hidden">
+        <div className="absolute inset-0 bg-violet-900/5 pointer-events-none" />
+        <div className="relative z-10 max-w-[700px] mx-auto">
+          <h2 className="font-['Space_Grotesk'] text-[clamp(36px,4.5vw,56px)] font-bold tracking-tight text-white mb-12">
+            Ready to stop arguing over expenses?
+          </h2>
+          <div className="flex flex-wrap gap-5 justify-center">
+            <button className="px-10 py-5 text-[16px] font-bold bg-violet-700 text-white rounded-2xl hover:bg-violet-600 hover:-translate-y-1 transition-all duration-300 shadow-[0_10px_30px_rgba(124,58,237,0.3)]">
+              Create Your First Group
             </button>
-            <button className="px-7 py-3.5 text-[15px] text-white border border-violet-900/40 rounded-xl hover:border-violet-400 transition-colors">
-              Log in
+            <button className="px-10 py-5 text-[16px] font-semibold text-white border border-white/10 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors">
+              Explore Demo
             </button>
           </div>
         </div>
       </section>
 
-      {/* ── FOOTER ── */}
-      <footer className="px-[6%] py-8 border-t border-violet-900/20 flex flex-wrap items-center justify-between gap-4">
-        <span className="font-['Space_Grotesk'] text-base font-bold text-white">
-          Pay<span className="text-violet-400">Mint</span> Verse
-        </span>
-        <p className="text-[13px] text-slate-400">Built by Umar · 2025</p>
-        <div className="flex gap-6">
-          {["GitHub", "Privacy", "Contact"].map((l) => (
-            <a
-              key={l}
-              href="#"
-              className="text-[13px] text-slate-400 hover:text-white transition-colors"
-            >
-              {l}
-            </a>
-          ))}
+      {/* ── 10. FOOTER ── */}
+      <footer className="px-[6%] py-20 bg-[#0B1120] border-t border-white/10 relative z-10">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 mb-20">
+          <div className="md:col-span-2">
+            <div className="flex items-center gap-3 mb-6">
+              <img src="/PayMint%20verse%20logo.svg" alt="Logo" className="w-7 h-7" />
+              <span className="font-['Space_Grotesk'] text-2xl font-bold text-white">
+                Pay<span className="text-violet-400">Mint</span> Verse
+              </span>
+            </div>
+            <p className="text-slate-400 text-[15px] max-w-[320px] leading-[1.8]">
+              A modern platform to track shared expenses, calculate balances, and settle debts efficiently.
+            </p>
+          </div>
+          
+          <div>
+            <h4 className="font-bold text-white mb-6 uppercase tracking-wider text-sm">Product</h4>
+            <ul className="space-y-4 text-[15px] text-slate-400">
+              <li><a href="#" className="hover:text-white transition-colors">Features</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">Groups</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">Expenses</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">Settlements</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-white mb-6 uppercase tracking-wider text-sm">Resources</h4>
+            <ul className="space-y-4 text-[15px] text-slate-400 mb-10">
+              <li><a href="#" className="hover:text-white transition-colors">Documentation</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">GitHub</a></li>
+            </ul>
+            
+            <h4 className="font-bold text-white mb-6 uppercase tracking-wider text-sm">Social</h4>
+            <ul className="space-y-4 text-[15px] text-slate-400">
+              <li><a href="#" className="hover:text-white transition-colors">LinkedIn</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[14px] text-slate-500">
+          <p>© 2026 PayMint Verse</p>
+          <p>Built by Muhammad Umar</p>
         </div>
       </footer>
+      
     </div>
   );
 }
