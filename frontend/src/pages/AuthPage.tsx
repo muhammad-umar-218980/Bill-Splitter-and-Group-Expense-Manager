@@ -1,5 +1,6 @@
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const GoogleIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className}>
@@ -11,7 +12,8 @@ const GoogleIcon = ({ className }: { className?: string }) => (
 );
 
 export default function AuthPage() {
-  const [isRightPanelActive, setIsRightPanelActive] = useState(false);
+  const location = useLocation();
+  const [isRightPanelActive, setIsRightPanelActive] = useState(location.state?.mode === 'signup');
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [showSignupPassword, setShowSignupPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);

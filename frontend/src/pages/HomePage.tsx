@@ -296,10 +296,10 @@ export default function HomePage() {
         </ul>
 
         <div className="flex items-center gap-4">
-          <Link to="/auth" className="text-[15px] font-medium text-slate-300 hover:text-white transition-colors hidden sm:block px-2">
+          <Link to="/auth" state={{ mode: 'login' }} className="text-[15px] font-medium text-slate-300 hover:text-white transition-colors hidden sm:block px-2">
             Login
           </Link>
-          <Link to="/auth" className="px-5 py-2.5 text-[15px] font-semibold text-white bg-violet-700 rounded-xl hover:bg-violet-600 transition-colors shadow-[0_0_15px_rgba(124,58,237,0.2)]">
+          <Link to="/auth" state={{ mode: 'signup' }} className="px-5 py-2.5 text-[15px] font-semibold text-white bg-violet-700 rounded-xl hover:bg-violet-600 transition-colors shadow-[0_0_15px_rgba(124,58,237,0.2)]">
             Get Started
           </Link>
         </div>
@@ -331,9 +331,9 @@ export default function HomePage() {
           </p>
           
           <div className="flex flex-wrap gap-4">
-            <button className="px-8 py-4 text-[16px] font-semibold bg-violet-700 text-white rounded-xl hover:bg-violet-600 hover:-translate-y-px transition-all duration-200 shadow-[0_8px_24px_rgba(124,58,237,0.3)]">
+            <Link to="/auth" state={{ mode: 'signup' }} className="px-8 py-4 text-[16px] font-semibold bg-violet-700 text-white rounded-xl hover:bg-violet-600 hover:-translate-y-px transition-all duration-200 shadow-[0_8px_24px_rgba(124,58,237,0.3)] inline-block text-center">
               Create Group
-            </button>
+            </Link>
             <button className="px-8 py-4 text-[16px] font-medium text-white border border-violet-900/40 rounded-xl hover:border-violet-400 bg-white/5 transition-colors">
               View Demo
             </button>
@@ -690,9 +690,9 @@ export default function HomePage() {
             Ready to stop arguing over expenses?
           </h2>
           <div className="flex flex-wrap gap-5 justify-center">
-            <button className="px-10 py-5 text-[16px] font-bold bg-violet-700 text-white rounded-2xl hover:bg-violet-600 hover:-translate-y-1 transition-all duration-300 shadow-[0_10px_30px_rgba(124,58,237,0.3)]">
+            <Link to="/auth" state={{ mode: 'signup' }} className="px-10 py-5 text-[16px] font-bold bg-violet-700 text-white rounded-2xl hover:bg-violet-600 hover:-translate-y-1 transition-all duration-300 shadow-[0_10px_30px_rgba(124,58,237,0.3)] inline-block text-center">
               Create Your First Group
-            </button>
+            </Link>
             <button className="px-10 py-5 text-[16px] font-semibold text-white border border-white/10 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors">
               Explore Demo
             </button>
