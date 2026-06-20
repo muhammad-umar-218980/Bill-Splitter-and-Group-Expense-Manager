@@ -1,6 +1,6 @@
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation , Link } from 'react-router-dom';
 
 const GoogleIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className}>
@@ -11,15 +11,20 @@ const GoogleIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export default function AuthPage() {
+interface AuthPageProps {
+  mode?: 'login' | 'signup';
+}
+
+export default function AuthPage({ mode }: AuthPageProps) {
   const location = useLocation();
-  const [isRightPanelActive, setIsRightPanelActive] = useState(location.state?.mode === 'signup');
+  const resolvedMode = mode ?? location.state?.mode ?? 'login';
+  const [isRightPanelActive, setIsRightPanelActive] = useState(resolvedMode === 'signup');
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [showSignupPassword, setShowSignupPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#c7c8ca] text-white flex justify-center items-center font-['Inter'] relative overflow-hidden py-0">
+    <div className="min-h-screen bg-[#080c14] text-white flex justify-center items-center font-['Inter'] relative overflow-hidden py-0">
       
       {/* Background glow for the app theme */}
       <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-violet-600/20 blur-[120px] rounded-full pointer-events-none" />
@@ -248,13 +253,20 @@ export default function AuthPage() {
       </div>
       
       {/* Return to Home link */}
-      <a 
+      {/* <a 
         href="/" 
         className="absolute top-6 left-6 text-slate-700 hover:text-black transition-colors text-[14px] font-bold flex items-center gap-2 group z-50"
       >
         <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
         Back to Home
-      </a>
+      </a> */}
+      <Link 
+        to="/" 
+        className="absolute top-6 left-6 text-slate-700 hover:text-black transition-colors text-[14px] font-bold flex items-center gap-2 group z-50"
+      >
+        <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+        Back to Home
+      </Link>
     </div>
   );
 }
