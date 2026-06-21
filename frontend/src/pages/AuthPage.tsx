@@ -262,7 +262,7 @@ export default function AuthPage({ mode }: AuthPageProps) {
       </a> */}
       <Link 
         to="/" 
-        className="absolute top-6 left-6 text-slate-700 hover:text-black transition-colors text-[14px] font-bold flex items-center gap-2 group z-50"
+        className="absolute top-6 left-6 text-slate-400 hover:text-white transition-colors text-[14px] font-medium flex items-center gap-2 group z-50"
       >
         <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
         Back to Home
